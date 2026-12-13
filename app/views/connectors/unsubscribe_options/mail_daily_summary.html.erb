@@ -14,7 +14,7 @@
   <% else %>
   <p>
     <label>
-      <%= check_box_tag 'unsubscribe_daily_summaries', 1, @current_mail_daily_summary_subscibed==false %>
+      <%= check_box_tag 'unsubscribe_daily_summaries', 1, true %>
       <%= t 'unsubscribe.unsubscribe_daily_summaries', sitename: SiteSetting.title %>
     </label>
   </p>

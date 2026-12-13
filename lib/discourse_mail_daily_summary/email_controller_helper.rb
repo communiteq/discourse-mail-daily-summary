@@ -23,7 +23,8 @@ module EmailControllerHelper
     def unsubscribe(params)
       updated = super(params)
 
-      if params[:unsubscribe_daily_summaries]
+      # Core also sets unsubscribe_all for one-click (List-Unsubscribe-Post) requests.
+      if params[:unsubscribe_daily_summaries] || params[:unsubscribe_all]
         key_owner.custom_fields[:user_mlm_daily_summary_enabled] = false
         key_owner.save_custom_fields
         updated = true
